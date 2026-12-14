@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formulário da Fábrica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: formulário em uma coluna, blocos em sequência; no fim, as respostas viram texto para copiar e mandar por DM */
+:root{
+  --bg:#FBF8F9; --card:#FFFFFF; --fg:#1F171B; --muted:#5B4E54; --line:#D9CDD3;
+  --accent:#8E1F6B; --accent-soft:#F6E6EF; --on-accent:#FFFFFF;
+  --font:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#171114; --card:#211A1E; --fg:#F5EEF1; --muted:#C2B3BA; --line:#463A40;
+  --accent:#E58BC4; --accent-soft:#3A2030; --on-accent:#1F171B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171114; --card:#211A1E; --fg:#F5EEF1; --muted:#C2B3BA; --line:#463A40;
+  --accent:#E58BC4; --accent-soft:#3A2030; --on-accent:#1F171B; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:660px;margin:0 auto;padding-block:40px 56px;display:flex;flex-direction:column;gap:24px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(30px,7vw,42px);line-height:1.15;font-weight:800;margin:6px 0 12px;text-wrap:balance}
+.lead{color:var(--muted);margin:0}
+form{display:flex;flex-direction:column;gap:20px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px 18px;margin:0;display:flex;flex-direction:column;gap:20px;min-width:0}
+legend{font-size:21px;font-weight:800;padding:0 6px}
+.f{display:flex;flex-direction:column;gap:8px;min-width:0}
+.f>label,.f>.lb{font-weight:700}
+.hint{color:var(--muted);font-size:15px;font-weight:400}
+input[type=text],textarea{font:inherit;font-size:17px;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:16px;background:var(--bg)}
+.opts input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.opts input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{font:inherit;font-weight:700;font-size:17px;border:0;cursor:pointer;display:inline-block;text-decoration:none;padding:14px 22px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
+.btn.light{background:var(--on-accent);color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--on-accent);border:2px solid var(--on-accent)}
+.btn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+#out{background:var(--accent);color:var(--on-accent);border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+#out h2{margin:0;font-size:22px}
+#out p{margin:0}
+#txt{width:100%;min-height:220px;font:inherit;font-size:15px;border-radius:10px;border:0;padding:12px;background:var(--card);color:var(--fg)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+#msg{font-weight:700;min-height:1.6em}
+footer{color:var(--muted);font-size:15px;text-align:center}
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">Formulário · fabricar na Coreia</div>
+    <h1>Conte o seu projeto de cosmético</h1>
+    <p class="lead">Leva uns 10 minutos. Responda só o que já sabe e deixe o resto em branco. No fim, você copia as respostas e me manda por DM.</p>
+  </header>
+
+  <form id="form" novalidate></form>
+
+  <section id="out" hidden>
+    <h2>Pronto! Agora me mande as respostas</h2>
+    <p>1. Toque em <b>Copiar respostas</b>. 2. Toque em <b>Abrir DM</b> e cole na conversa.</p>
+    <textarea id="txt" readonly aria-label="Suas respostas"></textarea>
+    <div class="btns">
+      <button class="btn light" type="button" id="copy">Copiar respostas</button>
+      <a class="btn ghost" href="https://ig.me/m/gloriaroh_">Abrir DM</a>
+    </div>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <footer>Guia de Skincare · @gloriaroh_ · fábricas e cosméticos na Coreia<br><a href="https://www.instagram.com/gloriaroh_/" style="color:var(--accent);font-weight:700">Seguir @gloriaroh_</a></footer>
+</main>
+
+<script>
+// t: text | area | one (escolha única) | many (várias)
+const BLOCOS=[
+ ["Sobre você",[
+  ["nome","Nome e marca (se já tiver)","text"],
+  ["contato","WhatsApp ou e-mail","text"],
+  ["cat","Categoria","many",["Skincare","Haircare","Corpo","Suplemento de beleza","Outro"]],
+  ["fase","Em que fase você está?","one",["Só pesquisando","Quero lançar em até 1 ano","Já tenho marca e quero um produto novo"]],
+  ["importou","Já importou produto da Coreia ou da Ásia?","one",["Sim","Não"]],
+ ]],
+ ["A marca",[
+  ["mercado","Onde vai vender?","many",["Brasil","América Latina","Outros países","Loja online","Loja física","Clínica / farmácia"]],
+  ["posic","Como a marca se posiciona?","one",["Popular","Intermediária","Premium","Dermatológica / clínica","Não sei"]],
+  ["publico","Para quem é e que problema resolve?","area","Ex.: mulheres de 30+, pele oleosa com manchas"],
+ ]],
+ ["O produto",[
+  ["formula","Fórmula","one",["Já tenho fórmula (OEM)","A fábrica desenvolve (ODM)","Não sei"]],
+  ["funcao","O que o produto faz?","many",["Hidratação","Clareamento / manchas","Anti-idade","Barreira da pele","Oleosidade / acne","Proteção solar","Cabelo / couro cabeludo"]],
+  ["textura","Textura e formato","text","Ex.: sérum, creme, gel, shampoo"],
+  ["ativos","Ativos que você quer","text","Ex.: PDRN, peptídeos, niacinamida, centella"],
+  ["proibidos","Ingredientes que você NÃO quer","text","Ex.: álcool, fragrância, parabenos, silicone"],
+  ["selos","Selos desejados","many",["Vegano","Cruelty-free","EWG","Sem fragrância","Nenhum"]],
+  ["ref","Produto de referência (que você quer igualar ou superar)","text"],
+ ]],
+ ["Embalagem",[
+  ["estilo","Estilo","one",["Minimalista","Clínico","Luxo","K-beauty moderno","Sustentável","Não sei"]],
+  ["emb","Tipo de embalagem","many",["Bisnaga","Vidro","Pump","Conta-gotas","Pote","Sachê","Não sei"]],
+ ]],
+ ["Números",[
+  ["skus","Quantos produtos no lançamento?","one",["1","2 a 3","4 ou mais"]],
+  ["qtd","Quantas unidades por produto?","one",["Até 1.000","1.000 a 3.000","3.000 a 10.000","Mais de 10.000","Não sei"]],
+  ["preco","Preço que aceita pagar por unidade na fábrica","text","Ex.: até US$ 3"],
+  ["orc","Orçamento total do projeto","text","Amostras + produção + frete + impostos + registro"],
+  ["data","Quando quer lançar?","text","Ex.: março de 2027"],
+ ]],
+ ["Brasil: importação e ANVISA",[
+  ["cnpj","Tem CNPJ e marca registrada no INPI?","one",["Sim","Em andamento","Não"]],
+  ["radar","Tem despachante / habilitação para importar (RADAR)?","one",["Sim","Não","Não sei o que é"]],
+  ["rt","Quem cuida do registro na ANVISA?","one",["Já tenho responsável técnico","Preciso de indicação","Não sei"]],
+  ["rotulo","Rótulo em português","one",["Eu resolvo","Preciso de ajuda"]],
+ ]],
+ ["Como posso te ajudar",[
+  ["ajuda","O que você precisa?","many",["Encontrar fábrica","Visita à fábrica na Coreia","Tradução e negociação","Amostras","Embalagem","ANVISA e rótulo","Importação"]],
+  ["obs","Algo mais que eu deva saber?","area"],
+ ]],
+];
+const form=document.getElementById('form');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let html='';
+BLOCOS.forEach(([tit,qs])=>{
+  html+=`<fieldset><legend>${tit}</legend>`;
+  qs.forEach(([id,lab,t,x])=>{
+    if(t==='text') html+=`<div class="f"><label for="${id}">${lab}</label><input type="text" id="${id}" name="${id}"${x?` placeholder="${esc(x)}"`:''}></div>`;
+    else if(t==='area') html+=`<div class="f"><label for="${id}">${lab}</label><textarea id="${id}" name="${id}"${x?` placeholder="${esc(x)}"`:''}></textarea></div>`;
+    else{const ty=t==='one'?'radio':'checkbox';
+      html+=`<div class="f" role="group" aria-labelledby="l-${id}"><span class="lb" id="l-${id}">${lab}${t==='many'?' <span class="hint">(pode marcar vários)</span>':''}</span><div class="opts">`+
+      x.map((o,i)=>`<label><input type="${ty}" id="${id}-${i}" name="${id}" value="${esc(o)}">${o}</label>`).join('')+`</div></div>`;}
+  });
+  html+='</fieldset>';
+});
+html+='<div><button class="btn" type="submit">Gerar minhas respostas</button></div>';
+form.innerHTML=html;
+
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const fd=new FormData(form);let lines=['FORMULÁRIO DA FÁBRICA · @gloriaroh_',''];
+  BLOCOS.forEach(([tit,qs])=>{
+    const sec=[];
+    qs.forEach(([id,lab])=>{const v=fd.getAll(id).map(s=>String(s).trim()).filter(Boolean).join(', ');if(v)sec.push('• '+lab+': '+v);});
+    if(sec.length){lines.push(tit.toUpperCase(),...sec,'');}
+  });
+  document.getElementById('txt').value=lines.join('\n').trim();
+  const out=document.getElementById('out');out.hidden=false;out.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('msg').textContent='';
+});
+document.getElementById('copy').addEventListener('click',()=>{
+  const t=document.getElementById('txt'),m=document.getElementById('msg');
+  navigator.clipboard.writeText(t.value).then(()=>{m.textContent='Copiado. Agora abra a DM e cole.';})
+  .catch(()=>{t.focus();t.select();m.textContent='Texto selecionado. Segure e toque em Copiar.';});
+});
+</script>

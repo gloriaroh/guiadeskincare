@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checklist da Fábrica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: uma coluna estreita, perguntas numeradas em sequência, texto grande e alto contraste */
+:root{
+  --bg:#FBF8F9; --card:#FFFFFF; --fg:#1F171B; --muted:#5B4E54; --line:#E6DDE1;
+  --accent:#8E1F6B; --accent-soft:#F6E6EF; --on-accent:#FFFFFF;
+  --font:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#171114; --card:#211A1E; --fg:#F5EEF1; --muted:#C2B3BA; --line:#3A2F35;
+  --accent:#E58BC4; --accent-soft:#3A2030; --on-accent:#1F171B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171114; --card:#211A1E; --fg:#F5EEF1; --muted:#C2B3BA; --line:#3A2F35;
+  --accent:#E58BC4; --accent-soft:#3A2030; --on-accent:#1F171B; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:640px;margin:0 auto;padding-block:40px 56px;display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(30px,7vw,42px);line-height:1.15;font-weight:800;margin:6px 0 12px;text-wrap:balance}
+.lead{color:var(--muted);margin:0}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+li label{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:18px 18px;cursor:pointer}
+li input{width:24px;height:24px;margin:3px 0 0;accent-color:var(--accent)}
+li input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.q{font-weight:700;display:block}
+.why{color:var(--muted);font-size:16px;display:block;margin-top:4px}
+li input:checked + span .q{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.count{font-weight:700;color:var(--accent)}
+.box{background:var(--accent-soft);border-radius:14px;padding:20px}
+.box h2,.cta h2{font-size:22px;margin:0 0 6px;line-height:1.3}
+.box p{margin:0}
+.cta{background:var(--accent);color:var(--on-accent);border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+.cta p{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:17px;padding:13px 20px;border-radius:999px;
+  background:var(--on-accent);color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--on-accent);border:2px solid var(--on-accent)}
+.btn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+footer{color:var(--muted);font-size:15px;text-align:center}
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">Checklist · fábrica de cosméticos na Coreia</div>
+    <h1>10 perguntas antes de pedir orçamento</h1>
+    <p class="lead">Para quem está começando. Responda o que já sabe. O que ficar em branco você decide junto com a fábrica.</p>
+  </header>
+
+  <p><span class="count" id="cnt">0 de 10</span> respondidas</p>
+
+  <ol>
+    <li><label><input type="checkbox" id="q1"><span><span class="q">1. Onde vou vender?</span><span class="why">Brasil, outros países, loja online ou física. Isso muda as regras e o rótulo.</span></span></label></li>
+    <li><label><input type="checkbox" id="q2"><span><span class="q">2. Já tenho fórmula ou a fábrica vai criar?</span><span class="why">Fórmula sua = OEM. Fórmula da fábrica = ODM.</span></span></label></li>
+    <li><label><input type="checkbox" id="q3"><span><span class="q">3. O que o produto faz?</span><span class="why">Hidratar, clarear, anti-idade, controlar oleosidade, cuidar do cabelo…</span></span></label></li>
+    <li><label><input type="checkbox" id="q4"><span><span class="q">4. Para quem é?</span><span class="why">Idade, tipo de pele ou de cabelo, que problema resolve.</span></span></label></li>
+    <li><label><input type="checkbox" id="q5"><span><span class="q">5. Qual textura e embalagem?</span><span class="why">Gel, creme, sérum, óleo. Bisnaga, vidro, pump, conta-gotas.</span></span></label></li>
+    <li><label><input type="checkbox" id="q6"><span><span class="q">6. Quantas unidades consigo comprar?</span><span class="why">Toda fábrica tem pedido mínimo por produto (MOQ). Pergunte o dela.</span></span></label></li>
+    <li><label><input type="checkbox" id="q7"><span><span class="q">7. Quanto posso pagar por unidade?</span><span class="why">O preço na fábrica, antes de frete e impostos.</span></span></label></li>
+    <li><label><input type="checkbox" id="q8"><span><span class="q">8. Qual o meu orçamento total?</span><span class="why">Amostras + produção + frete + impostos + registro. Não só o produto.</span></span></label></li>
+    <li><label><input type="checkbox" id="q9"><span><span class="q">9. A fábrica tem certificado e laudos?</span><span class="why">Peça a certificação GMP e os laudos do produto.</span></span></label></li>
+    <li><label><input type="checkbox" id="q10"><span><span class="q">10. Quem cuida da ANVISA e do rótulo?</span><span class="why">O produto precisa estar regularizado e com rótulo em português para vender no Brasil.</span></span></label></li>
+  </ol>
+
+  <section class="box">
+    <h2>Já decidiu fabricar?</h2>
+    <p>Preencha o formulário completo. Com ele eu entendo o seu projeto e te indico o próximo passo.</p>
+    <p style="margin-top:12px"><a class="btn" style="background:var(--accent);color:var(--on-accent)" href="formulario.html">Abrir formulário completo</a></p>
+  </section>
+
+  <section class="cta">
+    <h2>Ficou com dúvida?</h2>
+    <p>Me manda uma DM com a sua ideia de produto.</p>
+    <div class="btns">
+      <a class="btn" href="https://ig.me/m/gloriaroh_">Mandar DM</a>
+      <a class="btn ghost" href="https://www.instagram.com/gloriaroh_/">Seguir @gloriaroh_</a>
+    </div>
+  </section>
+
+  <footer>Guia de Skincare · @gloriaroh_ · fábricas e cosméticos na Coreia</footer>
+</main>
+<script>
+const bx=[...document.querySelectorAll('ol input')];
+const up=()=>{document.getElementById('cnt').textContent=bx.filter(b=>b.checked).length+' de '+bx.length};
+bx.forEach(b=>b.addEventListener('change',up));up();
+</script>
